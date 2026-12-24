@@ -5,10 +5,10 @@ Nyholm PSR-7 and PSR-17 integration for Componenta HTTP. The package registers `
 ## Installation
 
 ```bash
-composer require componenta/http-psr "componenta/http-psr-nyholm:^2.0"
+composer require componenta/http-psr "componenta/http-psr-nyholm:^2.0.1"
 ```
 
-Version 2 supports PHP 8.4 and later within PHP 8.x, as well as Componenta Config 3 and 4. It requires `nyholm/psr7:^1.8.3`. If your project pins an earlier Nyholm version, raise that constraint before upgrading the adapter.
+Version 2 supports PHP 8.4 and later within PHP 8.x, as well as Componenta Config ^4.1. It requires `nyholm/psr7:^1.8.3`. If your project pins an earlier Nyholm version, raise that constraint before upgrading the adapter.
 
 ## Registered Services
 

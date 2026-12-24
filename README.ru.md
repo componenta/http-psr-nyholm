@@ -5,10 +5,10 @@
 ## Установка
 
 ```bash
-composer require componenta/http-psr "componenta/http-psr-nyholm:^2.0"
+composer require componenta/http-psr "componenta/http-psr-nyholm:^2.0.1"
 ```
 
-Версия 2 поддерживает PHP 8.4 и новее в пределах PHP 8.x, а также Componenta Config 3 и 4. Требуется `nyholm/psr7:^1.8.3`. Если в проекте закреплена более ранняя версия Nyholm, обновите это ограничение перед переходом на адаптер 2.x.
+Версия 2 поддерживает PHP 8.4 и новее в пределах PHP 8.x, а также Componenta Config ^4.1. Требуется `nyholm/psr7:^1.8.3`. Если в проекте закреплена более ранняя версия Nyholm, обновите это ограничение перед переходом на адаптер 2.x.
 
 ## Что регистрирует пакет
 

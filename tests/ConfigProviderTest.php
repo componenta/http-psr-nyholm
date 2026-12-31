@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Componenta\Http\Psr7\Nyholm\Tests;
 
 use Componenta\Config\ConfigFactory;
+use Componenta\Config\ConfigKey;
 use Componenta\Config\Environment;
 use Componenta\DI\ContainerFactory;
 use Componenta\Http\Psr7\Nyholm\ConfigProvider;
@@ -24,6 +25,10 @@ final class ConfigProviderTest extends TestCase
         $composition = (new ConfigFactory())->create(new Environment([]), new ConfigProvider());
         $container = (new ContainerFactory())->create($composition->config, $composition->dependencies);
 
+        $definitions = $composition->dependencies->sections;
+        self::assertArrayHasKey(Psr17Factory::class, $definitions[ConfigKey::FACTORIES]);
+        self::assertInstanceOf(Psr17Factory::class, $definitions[ConfigKey::FACTORIES][Psr17Factory::class]());
+
         $factory = $container->get(Psr17Factory::class);
         self::assertInstanceOf(Psr17Factory::class, $factory);
         foreach ([
@@ -34,6 +39,7 @@ final class ConfigProviderTest extends TestCase
             UploadedFileFactoryInterface::class,
             UriFactoryInterface::class,
         ] as $interface) {
+            self::assertSame(Psr17Factory::class, $definitions[ConfigKey::ALIASES][$interface] ?? null);
             self::assertSame($factory, $container->get($interface));
         }
 
